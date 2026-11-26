@@ -1,0 +1,23 @@
+name: V12 required compiler validation
+on:
+  push:
+    paths:
+      - 'src/aarsa/**'
+      - 'tests/test_v12.py'
+      - '.github/workflows/v12-compiler-validation.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compiler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]' 'solc-select>=1,<2'
+      - run: solc-select install 0.8.26 && solc-select use 0.8.26 && solc --version
+      - run: AARSA_REQUIRE_SOLC=1 python -m pytest -q tests/test_v12.py

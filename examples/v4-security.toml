@@ -1,0 +1,28 @@
+# Negative offline fixture: the listing-only demo must report incomplete source review.
+# See docs/VALIDATION.md. Not a real audit or detection benchmark.
+cartridge = "security"
+mode = "adaptive"
+[provider]
+kind = "demo"
+model = "offline-fixture"
+[security]
+review_scope = ["Counter.sol"]
+full_review = true
+[rsa]
+population = 3
+parents = 2
+blind = 1
+generations = 3
+min_generations = 1
+max_population = 3
+adaptive = true
+progressive = true
+[budget]
+calls = 40
+tokens = 400000
+seconds = 60
+concurrency = 2
+output_tokens = 1024
+[tools]
+execution = "disabled"
+allow_edits = false

@@ -1,0 +1,5 @@
+# Security reporting and operating boundaries
+
+This project executes model-suggested actions. Use only authorized local repositories. Trusted execution is an explicit unsandboxed opt-in. Prefer the supported isolated execution mode and narrow executable allowances when handling untrusted source; inspect installed tools and model provider settings. Provider requests may contain project evidence. Never supply credentials, secret keys or private material in prompts or project snapshots. A passing local test is not an adjudicated security finding.
+
+Report suspected harness vulnerabilities privately to the repository maintainer using the maintainer's designated contact or GitHub private vulnerability reporting if enabled. Do not publish sensitive reproduction material before coordinating a fix. No public contact address is asserted by this source archive. Include the affected version, a minimal benign reproduction, observed versus expected behavior, and relevant operating configuration. Redact all credentials and confidential data.

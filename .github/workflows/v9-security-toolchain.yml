@@ -1,0 +1,31 @@
+name: v9-security-toolchain
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/aarsa/security_graph.py'
+      - 'src/aarsa/security_semantics.py'
+      - 'src/aarsa/experiments.py'
+      - 'scripts/v9_real_toolchain_smoke.py'
+      - '.github/workflows/v9-security-toolchain.yml'
+jobs:
+  real-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - run: python -m pip install 'slither-analyzer>=0.10,<0.12'
+      - run: solc-select install 0.8.26
+      - run: solc-select use 0.8.26
+      - run: python scripts/v9_real_toolchain_smoke.py --require forge solc slither --output v9-toolchain-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v9-toolchain-result
+          path: v9-toolchain-result.json

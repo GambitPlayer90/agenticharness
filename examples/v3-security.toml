@@ -1,0 +1,23 @@
+# Deterministic offline example, not a vulnerability detection benchmark.
+cartridge = "security"
+mode = "adaptive"
+[provider]
+kind = "demo"
+model = "offline-fixture"
+[rsa]
+population = 3
+parents = 2
+blind = 1
+generations = 3
+min_generations = 3
+max_population = 3
+adaptive = true
+[budget]
+calls = 100
+tokens = 1000000
+seconds = 60
+concurrency = 2
+output_tokens = 1024
+[tools]
+execution = "disabled"
+allow_edits = false

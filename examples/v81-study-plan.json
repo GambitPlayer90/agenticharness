@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "title": "Local counter specification study",
+  "research_question": "Compare the local Counter implementation with its documented behavior, preserving uncertain conclusions.",
+  "scope": [
+    "Counter.sol"
+  ],
+  "documents": [
+    {
+      "path": "SPEC.md",
+      "role": "specification",
+      "sha256": "cce431a18563e6f2cbdc5ce24b29241bc74a8c9d5de46b8f2572b896ccc42a78"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "increment",
+      "statement": "A successful increment increases the stored value by exactly one.",
+      "category": "numeric",
+      "conditions": "Successful invocation under Solidity 0.8 checked arithmetic.",
+      "specification": [
+        {
+          "path": "SPEC.md",
+          "sha256": "cce431a18563e6f2cbdc5ce24b29241bc74a8c9d5de46b8f2572b896ccc42a78",
+          "start": 4,
+          "end": 5
+        }
+      ],
+      "implementation": [
+        {
+          "path": "Counter.sol",
+          "sha256": "b8795a2f4cee07e7a3a765bffa025ccaebe1d5adad56c8394cbcae32b73a42ba",
+          "start": 5,
+          "end": 9
+        }
+      ],
+      "control": "Independent manual comparison of the specification and source; record untested cases as undetermined."
+    },
+    {
+      "id": "initial",
+      "statement": "The initial counter value is zero.",
+      "category": "lifecycle",
+      "conditions": "Fresh local deployment, no previous state.",
+      "specification": [
+        {
+          "path": "SPEC.md",
+          "sha256": "cce431a18563e6f2cbdc5ce24b29241bc74a8c9d5de46b8f2572b896ccc42a78",
+          "start": 5,
+          "end": 5
+        }
+      ],
+      "implementation": [
+        {
+          "path": "Counter.sol",
+          "sha256": "b8795a2f4cee07e7a3a765bffa025ccaebe1d5adad56c8394cbcae32b73a42ba",
+          "start": 4,
+          "end": 5
+        }
+      ],
+      "control": "Review the declaration and Solidity initialization rules; do not infer a verified deployment from source alone."
+    }
+  ],
+  "source_inventory": [
+    {
+      "path": "Counter.sol",
+      "sha256": "b8795a2f4cee07e7a3a765bffa025ccaebe1d5adad56c8394cbcae32b73a42ba"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+AARSA 12.0.0 — release validation
+
+Original V11 baseline (PYTHONPATH=src pytest -q):
+298 passed, 1 skipped in 91.28s.
+
+Final V12 regression (PYTHONPATH=src pytest -q):
+317 passed, 3 skipped in 94.29s. Exit status 0.
+
+Initial V12 full run: 316 passed, 3 skipped, 1 failed. The new
+longer tool descriptions exceeded a tight prompt-budget fixture.
+Descriptions were shortened; the affected test, focused V12 tests,
+and the final complete regression suite passed afterward.
+
+V12-specific suite: 19 passed, 2 skipped. The two new skips require
+real solc. The pre-existing skip is retained. No real solc or Foundry
+campaign or paid model evaluation was completed locally. The new
+compiler-validation CI workflow requires solc 0.8.26; it has not been
+run here. Mock adapter tests are not evidence of actual fuzzing or
+vulnerability-detection performance.
+
+Built wheel: aarsa-12.0.0-py3-none-any.whl
+All 93 packaged Python modules compared byte-for-byte to source.
+Isolated target-directory installation, version, offline doctor and
+direct demo smoke checks passed.

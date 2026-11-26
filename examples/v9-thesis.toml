@@ -1,0 +1,59 @@
+offline = false
+cartridge = "security"
+mode = "adaptive"
+
+[provider]
+kind = "openai"
+base_url = "https://YOUR-APPROVED-GATEWAY/v1"
+model = "YOUR-MODEL-ID"
+key_env = "AARSA_API_KEY"
+
+[policy]
+kind = "contextual_v9"
+lookahead = 3
+max_proposals = 18
+max_rollouts = 24
+objective = "distinct_findings"
+
+[rsa]
+population = 4
+max_population = 8
+parents = 2
+generations = 6
+blind = 1
+archive = true
+diversity = true
+adaptive = true
+
+[budget]
+calls = 120
+tokens = 1200000
+seconds = 3600
+concurrency = 4
+output_tokens = 4096
+
+[tools]
+# Begin disabled. For real experiments, explicitly choose Bubblewrap or trusted
+# execution and enumerate commands only after validating the target environment.
+execution = "disabled"
+allow_edits = false
+allowed_commands = []
+web_enabled = false
+web_fetch_enabled = false
+web_search_provider = "disabled"
+
+[verify]
+enabled = true
+adversarial = true
+agentic = true
+max_review_passes = 2
+experiment_turns = 2
+
+[selection]
+comparative = true
+finalists = 4
+result_policy = "discoveries"
+synthesize = false
+
+[security]
+full_review = true

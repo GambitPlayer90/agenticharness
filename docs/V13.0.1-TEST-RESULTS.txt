@@ -1,0 +1,22 @@
+AARSA 13.0.1 release validation
+Date: 2026-11-26
+Python: 3.12
+
+Source suite
+  335 passed, 3 skipped in 34.01s
+
+Bytecode compilation
+  python -m compileall -q src tests: PASS
+
+Build
+  wheel: aarsa-13.0.1-py3-none-any.whl
+  sdist: aarsa-13.0.1.tar.gz
+  fa523806fd10b6a2368aad6280f5abfe92a8be0bc8daf4a178c909ebaecc4452  aarsa-13.0.1-py3-none-any.whl
+  11a711d5427d189b0d65ace6a99bc4f9c5bbb9917947a4580897659aa610a692  aarsa-13.0.1.tar.gz
+
+Clean wheel target
+  python -m aarsa --version: AARSA 13.0.1
+  offline demo doctor: PASS
+
+Skipped tests are optional environment/tool checks and are not counted as passes.
+No real-model or real-Foundry benchmark was performed for this release.

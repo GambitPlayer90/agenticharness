@@ -1,0 +1,15 @@
+AARSA 11.0.0 validation
+Python 3.12 / Linux
+
+python -m compileall -q src scripts
+PASS
+
+pytest -q
+298 passed, 1 skipped, 0 failures in 39.06 seconds
+
+PEP 517 wheel
+aarsa-11.0.0-py3-none-any.whl built successfully
+
+Scope: software regression and packaging behavior only. No precision, recall,
+autonomous vulnerability-discovery, exploitability, or test-time-scaling
+performance claim is established by these results.

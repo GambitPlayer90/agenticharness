@@ -1,0 +1,106 @@
+# Copy to aarsa.toml or ~/.config/aarsa/config.toml; replace placeholders.
+# All secrets are supplied via environment variables (or --prompt-api-key).
+mode = "adaptive"
+cartridge = "general"
+
+[provider]
+kind = "openai" # Chat Completions-compatible API, not restricted to OpenAI
+base_url = "https://your-provider.example/v1"
+model = "your-provider-model-id"
+key_env = "AARSA_API_KEY"
+# reasoning_effort = "high" # only if the provider/model accepts it
+# token_field = "max_tokens" # or "max_completion_tokens"; default "auto"
+# temperature = 0.5 # omit for providers that reject temperature
+# input_price_per_million = 0.50 # set real provider pricing before enabling dollar caps
+# output_price_per_million = 1.50
+timeout = 120
+max_attempts = 2
+# concurrency_limit = 2 # optional per-endpoint session limit
+# requests_per_minute = 30
+# sampling_seed = 42 # only if compatible Chat Completions endpoint accepts seed
+retry_base_seconds = 0.5
+# tokenizer = "tiktoken:cl100k_base" # install aarsa[tokenizers]; only use a matching encoding
+# context_window = 128000 # actual provider/model window
+
+# Optional separate model/provider for scouts or reviewers. Uncomment and replace.
+# [scout_provider]
+# kind = "openai"
+# base_url = "https://another-provider.example/v1"
+# model = "scout-model"
+# key_env = "SCOUT_API_KEY"
+# [verifier_provider]
+# kind = "anthropic"
+# base_url = "https://api.anthropic.com/v1"
+# model = "your-verifier-model"
+# key_env = "ANTHROPIC_API_KEY"
+
+[rsa]
+population = 8
+parents = 3
+generations = 6
+min_generations = 2
+blind = 2
+max_population = 16
+adaptive = true
+diversity = true
+archive = true
+stagnation = 2
+seed = 42
+novelty_threshold = 0.70
+targeted = true
+exploration_fraction = 0.25
+min_progress_per_10k_tokens = 0.02
+answer_comparison = true
+adaptive_roles = true
+schedule = "generational" # pipelined is experimental; requires adaptive=false
+
+[budget]
+calls = 180
+tokens = 2000000
+seconds = 1800
+concurrency = 4
+output_tokens = 4096
+# dollars = 5.0 # requires price fields on every non-demo provider
+
+[budget.role_output_tokens]
+scout = 1024
+review = 2048
+compare = 1024
+
+[context]
+initial_tokens = 16000
+max_tokens = 64000
+max_turns = 8
+max_actions = 4
+result_chars = 10000
+
+[tools]
+execution = "disabled" # or "bubblewrap" after installing and testing bwrap
+allowed_commands = []
+allow_edits = true # only in isolated candidate workspaces; never auto-apply
+
+[verify]
+enabled = true
+finalists = 2
+adversarial = true
+max_review_passes = 2
+agentic = true
+experiment_turns = 2
+# protected_paths = ["tests"] # pin user-owned inputs from baseline
+# oracle_directory = "/path/to/separate/user-owned/oracle"
+# checks = [["python3", "-m", "pytest", "-q"]] # requires command permission
+# decisive_oracle = true # only when you trust the test to be decisive
+
+[selection]
+comparative = true
+finalists = 4
+reserve_fraction = 0.20
+reserve_calls = 24
+synthesize = false
+result_policy = "auto"
+broad_coverage = true
+screen_group_size = 6
+
+[skills]
+roots = ["~/.agents"]
+active = [] # add installed skill IDs to enable by default

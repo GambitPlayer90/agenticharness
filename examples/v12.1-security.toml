@@ -1,0 +1,20 @@
+cartridge = "security"
+mode = "adaptive"
+
+[security]
+profile = "deep"
+full_review = true
+minority_reserve_fraction = 0.20
+sequence_beam_width = 32
+sequence_max_depth = 8
+independent_replays = 1
+phase_budget = { model = 0.15, exploration = 0.35, experiments = 0.25, falsification = 0.15, validation = 0.10 }
+
+[tools]
+execution = "disabled"
+allow_edits = true
+web_enabled = false
+web_fetch_enabled = false
+
+# Set execution to bubblewrap/trusted and explicitly permit local tools only
+# for an authorized project after reviewing the security implications.

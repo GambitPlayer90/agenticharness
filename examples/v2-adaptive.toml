@@ -1,0 +1,30 @@
+# Deterministic offline integration smoke test. Not a reasoning benchmark.
+mode = "adaptive"
+[provider]
+kind = "demo"
+model = "offline-fixture"
+[rsa]
+population = 3
+parents = 2
+blind = 1
+generations = 3
+min_generations = 3
+max_population = 3
+adaptive = true
+schedule = "generational"
+[budget]
+calls = 100
+tokens = 1000000
+seconds = 60
+concurrency = 3
+output_tokens = 1024
+[budget.role_output_tokens]
+scout = 512
+review = 1024
+compare = 1024
+[verify]
+enabled = true
+adversarial = true
+agentic = true
+[selection]
+broad_coverage = true

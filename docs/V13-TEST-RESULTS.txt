@@ -1,0 +1,18 @@
+AARSA 13.0.0 release validation
+Date: 2026-11-26
+
+Source suite
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src pytest -q -p no:cacheprovider
+  330 passed, 3 skipped in 34.32s
+
+Package smoke
+  clean wheel target: AARSA 13.0.0
+  security tools: security_scale, security_research, security_experiment, security_campaign
+
+Build artifacts
+  a1cb1d1d37cd6a8b18e6790ab0c78263c3226e249230fc875c08ca893d0dbbc1  aarsa-13.0.0-py3-none-any.whl
+  cfa905f911d6268c391e13b6af491aedc9b2de5c4cb0787f5b7521f04430f88c  aarsa-13.0.0.tar.gz
+
+No live-model, real-EVM-toolchain or blind vulnerability-detection benchmark was
+claimed by these checks. Optional environment checks are recorded as skipped,
+not passed.

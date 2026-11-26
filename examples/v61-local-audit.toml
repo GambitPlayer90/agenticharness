@@ -1,0 +1,39 @@
+# Explicitly select and trust this example; replace the provider settings.
+domain = "security"
+mode = "adaptive"
+
+[provider]
+kind = "openai"
+base_url = "https://api.openai.com/v1"
+model = "YOUR-MODEL-ID"
+key_env = "AARSA_API_KEY"
+
+[policy]
+kind = "hybrid"
+lookahead = 2
+max_proposals = 12
+min_labels = 5
+objective = "distinct_findings"
+# Optional: use independently adjudicated numerical observations.
+# transfer_dataset = "my-reviewed-cases"
+
+[budget]
+calls = 120
+tokens = 1000000
+seconds = 1800
+concurrency = 2
+output_tokens = 4096
+
+[tools]
+# Explicit trusted opt-in. Use disabled or bubblewrap if you need confinement.
+execution = "trusted"
+allowed_commands = ["bash", "python3", "git", "rg", "forge", "cast", "anvil", "solc", "medusa", "echidna", "echidna-test", "halmos", "slither", "wake", "hevm", "z3", "aderyn", "semgrep", "ityfuzz"]
+timeout = 300
+# tool_dirs = ["~/.foundry/bin", "~/.local/bin"]
+
+# Optional trusted local MCP server. Add its command to allowed_commands.
+# [tools.mcp_servers.example]
+# command = "python3"
+# args = ["/absolute/path/to/your_mcp_server.py"]
+# allowed_tools = ["explicit_tool_name"]
+# env_names = []

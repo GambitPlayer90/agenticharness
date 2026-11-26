@@ -1,0 +1,49 @@
+# Read-only thesis study. Start in demo mode; select your provider explicitly.
+domain = "security"
+mode = "adaptive"
+scouts = false
+interventions = false
+
+[provider]
+kind = "openai"
+base_url = "https://api.openai.com/v1"
+model = "YOUR-MODEL-ID"
+key_env = "AARSA_API_KEY"
+
+[policy]
+kind = "contextual_v81"
+lookahead = 3
+max_proposals = 12
+max_rollouts = 4
+objective = "distinct_findings"
+
+[budget]
+calls = 40
+tokens = 150000
+seconds = 180
+concurrency = 1
+output_tokens = 2048
+
+[rsa]
+population = 3
+parents = 2
+generations = 2
+min_generations = 1
+max_population = 3
+
+[context]
+max_turns = 4
+
+[tools]
+execution = "disabled"
+allow_edits = false
+web_enabled = false
+web_fetch_enabled = false
+web_search_provider = "disabled"
+
+[verify]
+enabled = false
+
+[selection]
+comparative = false
+synthesize = false

@@ -1,0 +1,5 @@
+# Contributing
+
+Use Python 3.11 or newer on Linux. Install the development dependencies with `python -m pip install -e '.[dev]'` in a virtual environment. Run `python -m pytest -q` and add a regression test for every behavior change. Keep independently selectable baseline strategies working. Do not claim a model-performance gain without matched-compute experiments, or call a simulated binary a real tool integration. Evidence must be traceable to a checkout and execution; progress signals must not be treated as correctness labels. Use harmless local fixtures and authorized repositories. Do not commit secrets, private source, API transcripts, or real bounty findings. External tool compatibility tests are opt-in and should state the tested versions.
+
+Changes to provider requests, execution permissions, verification, budgeting or persistence require explicit documentation of new behavior and failure modes. Preserve the conversation-first UI and existing configuration compatibility where possible. A public software license requires the rights holder's choice; this source distribution does not select one on their behalf.

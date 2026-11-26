@@ -1,0 +1,17 @@
+AARSA 12.1.0 validation
+=======================
+
+Command: python -m pytest -q
+Result: 322 passed, 3 skipped, 1 warning
+Elapsed: 30.93 seconds
+
+Additional checks:
+- python -m compileall -q src
+- python -m aarsa --version
+- python -m aarsa --help
+- parsed examples/v12.1-security.toml through Config
+- python -m build (sdist and universal wheel)
+
+The skipped tests are environment-dependent. The warning is a third-party
+pytest deprecation notice from anyio. Software tests establish implementation
+behavior, not smart-contract vulnerability-detection recall or completeness.

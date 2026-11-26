@@ -1,0 +1,18 @@
+mode = "adaptive"
+[provider]
+kind = "demo"
+model = "offline-fixture"
+[rsa]
+population = 3
+parents = 2
+generations = 3
+blind = 1
+max_population = 3
+min_generations = 2
+adaptive = false
+[budget]
+calls = 50
+tokens = 500000
+seconds = 60
+concurrency = 3
+output_tokens = 1024

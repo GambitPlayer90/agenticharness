@@ -1,0 +1,29 @@
+# V8 local, read-only review. Change permissions explicitly if required.
+domain = "security"
+mode = "adaptive"
+
+[provider]
+kind = "openai"
+base_url = "https://api.openai.com/v1"
+model = "YOUR-MODEL-ID"
+key_env = "AARSA_API_KEY"
+
+[policy]
+kind = "contextual_v8"
+lookahead = 2
+max_proposals = 12
+objective = "distinct_findings"
+
+[budget]
+calls = 120
+tokens = 1000000
+seconds = 1800
+concurrency = 2
+output_tokens = 4096
+
+[tools]
+execution = "disabled"
+allow_edits = false
+web_enabled = false
+web_fetch_enabled = false
+web_search_provider = "disabled"
